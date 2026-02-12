@@ -7,6 +7,7 @@ export const testCases = [[[testInput, "d"], 72]];
 
 export function solve(input, returnWire) {
     const wires = {};
+    const val = k => k.match(/\d+/) ? +k : wires[k]
     const q = queue(splitLines(input, " -> "));
     for (const [instruction, output] of q) {
         const idents = instruction.match(/[a-z]+/g);
@@ -16,26 +17,26 @@ export function solve(input, returnWire) {
         }
         if (instruction.includes("AND")) {
             const [L, R] = instruction.split(" AND ");
-            wires[output] = wires[L] & wires[R];
+            wires[output] = val(L) & val(R);
         } else if (instruction.includes("OR")) {
             const [L, R] = instruction.split(" OR ");
-            wires[output] = wires[L] | wires[R];
+            wires[output] = val(L) | val(R);
         } else if (instruction.includes("LSHIFT")) {
             const [op, amt] = instruction.split(" LSHIFT ");
-            wires[output] = (wires[op] << amt) & 0b1111111111111111;
+            wires[output] = (val(op) << amt) & 0xFFFF;
         } else if (instruction.includes("RSHIFT")) {
             const [op, amt] = instruction.split(" RSHIFT ");
-            wires[output] = (wires[op] >> amt) & 0b1111111111111111;;
+            wires[output] = (val(op) >> amt) & 0xFFFF;;
         } else if (instruction.includes("NOT")) {
-            const [_, op] = instruction.split("NOT");
-            wires[output] = (~wires[op]) & 0b1111111111111111;;
+            const [_, op] = instruction.split("NOT ");
+            wires[output] = (~val(op)) & 0xFFFF;
         } else if (instruction.match(/\d+/)) {
             wires[output] = +instruction;
         } else {
             wires[output] = wires[instruction];
         }
     }
-    // console.log(wires);
     return wires[returnWire || "a"];
 }
-export const solution = undefined;
+
+export const solution = 46065;
