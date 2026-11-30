@@ -1,9 +1,10 @@
-import { copyFileSync, existsSync, readFileSync, writeFileSync } from "fs";
-import { resolve } from "path";
+import { copyFileSync, existsSync, readFileSync, writeFileSync, mkdirSync } from "fs";
+import { resolve, dirname } from "path";
 import { argv } from "process";
 import { assertEqual, getInput, submit } from "./utils.js";
 import { createInterface } from "readline/promises";
 import { pathToFileURL } from "url";
+import { execFile } from "child_process";
 
 const rl = createInterface({
     input: process.stdin,
@@ -22,9 +23,11 @@ const now = new Date();
 const day = (argv[2] || now.getDate()).toString().padStart(2, "0");
 const year = argv[3] || now.getFullYear().toString();
 
+const dir = resolve(`./${year}/day-${day}`)
+
 const parts = {
-    "Part 1": resolve(`./${year}/day-${day}/puzzle-1.js`),
-    "Part 2": resolve(`./${year}/day-${day}/puzzle-2.js`),
+    "Part 1": `${dir}/puzzle-1.js`,
+    "Part 2": `${dir}/puzzle-2.js`,
 };
 
 if (day === "25") {
@@ -34,7 +37,14 @@ if (day === "25") {
 for (const [part, file] of Object.entries(parts)) {
     console.log(part);
     if (!existsSync(file)) {
-        console.log(`Couldn't find file "${file}", skipping.`);
+        console.log(`Couldn't find file "${file}", scaffolding.`);
+        mkdirSync(dirname(file), { recursive: true });
+        copyFileSync(
+            resolve(`./template.js`),
+            `${dir}/puzzle-1.js`
+        );
+        writeFileSync(`${dir}/puzzle-1.test`, "")
+        execFile("code", [resolve(`.`), `${dir}/puzzle-1.js`, `${dir}/puzzle-1.test`])
         process.exit();
     }
 
@@ -68,8 +78,8 @@ for (const [part, file] of Object.entries(parts)) {
             const p1 = readFileSync(file, "utf-8");
             writeFileSync(parts["Part 2"], p1.replace("puzzle-1.test", "puzzle-2.test"));
             copyFileSync(
-                resolve(`./${year}/day-${day}/puzzle-1.test`),
-                resolve(`./${year}/day-${day}/puzzle-2.test`)
+                `${dir}/puzzle-1.test`,
+                `${dir}/puzzle-2.test`,
             );
             process.exit();
         }
