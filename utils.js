@@ -3,6 +3,10 @@ import { resolve } from "path";
 
 export * from "./utils/parse.js";
 
+String.prototype.reverse = function() {
+    return [...this].reverse().join("")
+}
+
 /**
  * alias for String.raw, allows constructing regexp from strings without
  * escaping all the backslashes
@@ -86,9 +90,9 @@ export async function submit(answer, year, day, level) {
 }
 /**
  * @template Item
- * @param {Item[]} arr 
+ * @param {Item[]} arr
  * @param {(current: [number, Item], prevMatch: [number, Item]) => boolean} fn
- * @returns 
+ * @returns
  */
 export function findWithPos(arr, fn) {
     let current = {pos: undefined, item: undefined};
@@ -454,11 +458,11 @@ export class Queue {
 }
 /**
  * @template Node
- * 
+ *
  * @param {Node} start
- * @param {(Node) => boolean} isGoal 
- * @param {(Node) => Node[]} neighbors 
- * @returns 
+ * @param {(Node) => boolean} isGoal
+ * @param {(Node) => Node[]} neighbors
+ * @returns
  */
 export function dfs(start, isGoal, neighbors) {
     const stack = [start];
@@ -474,11 +478,11 @@ export function dfs(start, isGoal, neighbors) {
 }
 /**
  * @template Node
- * 
+ *
  * @param {Node} start
- * @param {(Node) => boolean} isGoal 
- * @param {(Node) => Node[]} neighbors 
- * @returns 
+ * @param {(Node) => boolean} isGoal
+ * @param {(Node) => Node[]} neighbors
+ * @returns
  */
 export function bfs(start, isGoal, neighbors) {
     const seen = new Set();
@@ -809,7 +813,7 @@ export function perimeter(vertices) {
  */
 export class UnionFind {
     /**
-     * @param {T[]} elements 
+     * @param {T[]} elements
      */
     constructor(elements) {
         this.elements = elements;
