@@ -6,7 +6,6 @@ export const testCases = [[testInput, 6]];
 
 export function solve(input) {
     const nums = input.split("\n").map(([l, ...n]) => l === 'R' ? +n.join("") : -n.join(""));
-    console.log(nums);
     let current = 50;
     let pw = 0;
     for (const num of nums) {

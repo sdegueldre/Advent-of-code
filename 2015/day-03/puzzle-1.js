@@ -19,4 +19,4 @@ export function solve(input) {
     }
     return seen.size;
 }
-export const solution = undefined;
+export const solution = 2572;

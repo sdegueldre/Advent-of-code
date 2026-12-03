@@ -22,4 +22,4 @@ export function solve(input) {
         }
     }
 }
-export const solution = undefined;
+export const solution = 1771;

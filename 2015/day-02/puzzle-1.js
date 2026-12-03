@@ -14,4 +14,4 @@ export function solve(input) {
     }
     return total;
 }
-export const solution = undefined;
+export const solution = 1606483;

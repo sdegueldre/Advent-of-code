@@ -23,7 +23,6 @@ export function solve(input) {
             }
         }
     }
-    logGrid(grid);
     return removable;
 }
 export const solution = 8587;

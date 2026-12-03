@@ -1,8 +1,9 @@
 {
     "type": "module",
     "scripts": {
-        "day": "node runner.js",
-        "day:debug": "node --inspect-brk runner.js"
+        "day": "node day.js",
+        "day:debug": "node --inspect-brk day.js",
+        "test": "node test.js"
     },
     "devDependencies": {
         "@graph-algorithm/minimum-cut": "^2.0.0",
