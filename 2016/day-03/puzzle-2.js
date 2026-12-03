@@ -1,7 +1,10 @@
-import { assertEqual, getInputs, chunk, zip } from "../../utils.js";
-const { input } = getInputs(import.meta.url);
+import { chunk, zip } from "../../utils.js";
 
-function solution(input) {
+export const testCases = [
+    [`101 301 501\n102 302 502\n103 303 503\n201 401 601\n202 402 602\n203 403 603`, 6],
+]
+
+export function solve(input) {
     return chunk(
         input.split("\n").map(l => l.split(/\s+/).filter(s => s !== "").map(n => +n)),
         3
@@ -12,9 +15,4 @@ function solution(input) {
         .length;
 }
 
-const testInput = 
-`6 10 25
- 1  2  3
- 4  5  6`
-assertEqual(solution(testInput), 1);
-console.log(solution(input)); // 1577
+export const solution = 1577
