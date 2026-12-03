@@ -1,5 +1,8 @@
-import { assertEqual, getInputs, zip, sum, constrain } from "../../utils.js";
-const { input, testInput } = getInputs(import.meta.url);
+import { readFileSync } from "fs"
+import { zip, sum, constrain, chunk } from "../../utils.js";
+
+const testInput = readFileSync(new URL("./puzzle-1.test", import.meta.url), "utf-8");
+export const testCases = chunk(testInput.trim().split("\n\n"), 2);
 
 const offset = {
     R: [ 0,  1],
@@ -12,7 +15,7 @@ const nums = [
     [4, 5, 6],
     [7, 8, 9],
 ]
-function solution(input) {
+export function solve(input) {
     let pos = [1, 1];
     let combo = [];
     for(const line of input.split("\n")) {
@@ -24,5 +27,4 @@ function solution(input) {
     return combo.join("");
 }
 
-assertEqual(solution(testInput), "1985");
-console.log(solution(input)); // 33444
+export const solution = "33444"

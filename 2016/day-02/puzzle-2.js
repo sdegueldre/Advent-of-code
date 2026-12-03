@@ -1,5 +1,8 @@
-import { assertEqual, getInputs, zip, sum, constrain } from "../../utils.js";
-const { input, testInput } = getInputs(import.meta.url);
+import { readFileSync } from "fs"
+import { assertEqual, zip, sum, chunk } from "../../utils.js";
+
+const testInput = readFileSync(new URL("./puzzle-2.test", import.meta.url), "utf-8");
+export const testCases = chunk(testInput.trim().split("\n\n"), 2);
 
 const offset = {
     R: [ 0,  1],
@@ -14,7 +17,7 @@ const pad = [
   ["" , "A", "B", "C"],
   ["" , "" , "D",],
 ]
-function solution(input) {
+export function solve(input) {
     let pos = [2, 0];
     let combo = [];
     for(const line of input.split("\n")) {
@@ -29,5 +32,4 @@ function solution(input) {
     return combo.join("");
 }
 
-assertEqual(solution(testInput), "5DB3");
-console.log(solution(input)); // 446A6
+export const solution = "446A6"
