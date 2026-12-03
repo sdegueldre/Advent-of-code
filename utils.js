@@ -7,6 +7,30 @@ String.prototype.reverse = function() {
     return [...this].reverse().join("")
 }
 
+class Slice {
+    constructor(arrayLike, from, to = arrayLike.length) {
+        this.arrayLike = arrayLike
+        this.from = from
+        this.to = to
+    }
+
+    *[Symbol.iterator]() {
+        for (let i = this.from; i < this.to; i++) {
+            yield this.arrayLike[i]
+        }
+    }
+
+    *entries() {
+        for (let i = this.from; i < this.to; i++) {
+            yield [i, this.arrayLike[i]]
+        }
+    }
+}
+
+Array.prototype.islice = function (from, to = this.length) {
+    return new Slice(this, from, to)
+}
+
 /**
  * alias for String.raw, allows constructing regexp from strings without
  * escaping all the backslashes
