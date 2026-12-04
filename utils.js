@@ -27,7 +27,7 @@ class Slice {
     }
 }
 
-Array.prototype.islice = function (from, to = this.length) {
+Array.prototype.islice = String.prototype.islice = function (from, to = this.length) {
     return new Slice(this, from, to)
 }
 
@@ -212,7 +212,7 @@ export function inGrid(row, col, grid) {
 
 export function shallowEqual(a, b) {
     if (typeof a !== "object" || typeof b !== "object") {
-        return a === b;
+        return a == b;
     }
     return (
         Object.keys(a).length === Object.keys(b).length &&
