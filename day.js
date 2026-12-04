@@ -34,19 +34,19 @@ if (day === "25") {
     delete parts["Part 2"];
 }
 
+if (!existsSync(parts["Part 1"])) {
+    console.log(`Couldn't find file "${parts["Part 1"]}", scaffolding.`);
+    mkdirSync(dir, { recursive: true });
+    copyFileSync(
+        resolve(`./template.js`),
+        `${dir}/puzzle-1.js`
+    );
+    writeFileSync(`${dir}/puzzle-1.test`, "")
+    execFile("code", [resolve(`.`), `${dir}/puzzle-1.js`, `${dir}/puzzle-1.test`])
+    process.exit();
+}
 for (const [part, file] of Object.entries(parts)) {
     console.log(part);
-    if (!existsSync(file)) {
-        console.log(`Couldn't find file "${file}", scaffolding.`);
-        mkdirSync(dirname(file), { recursive: true });
-        copyFileSync(
-            resolve(`./template.js`),
-            `${dir}/puzzle-1.js`
-        );
-        writeFileSync(`${dir}/puzzle-1.test`, "")
-        execFile("code", [resolve(`.`), `${dir}/puzzle-1.js`, `${dir}/puzzle-1.test`])
-        process.exit();
-    }
 
     const { solve, testCases, solution } = await import(pathToFileURL(file));
     for (const [input, expected] of testCases) {
@@ -81,6 +81,7 @@ for (const [part, file] of Object.entries(parts)) {
                 `${dir}/puzzle-1.test`,
                 `${dir}/puzzle-2.test`,
             );
+            execFile("code", [resolve(`.`), `${dir}/puzzle-2.js`, `${dir}/puzzle-2.test`])
             process.exit();
         }
     }
