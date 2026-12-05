@@ -1,7 +1,10 @@
-import { assertEqual, counter, getInputs, logThrough, sum } from "../../utils.js";
-const { input, testInput } = getInputs(import.meta.url);
+import { readFileSync } from "fs";
+import { chunk, counter, sum } from "../../utils.js";
 
-function solution(input) {
+const testInput = readFileSync(new URL("./puzzle-1.test", import.meta.url), "utf-8");
+export const testCases = chunk(testInput.trim().split("\n\n"), 2);
+
+export function solve(input) {
     return sum(
         input.split("\n")
             .map(l => l.match(/(.*)\[(.*)\]/))
@@ -25,5 +28,4 @@ function solution(input) {
     );
 }
 
-assertEqual(solution(testInput), 1514);
-console.log(solution(input)); // 137896
+export const solution = 137896

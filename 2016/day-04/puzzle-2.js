@@ -1,7 +1,10 @@
-import { assertEqual, counter, getInputs, logThrough, sum } from "../../utils.js";
-const { input } = getInputs(import.meta.url);
+import { assertEqual, counter, logThrough, sum } from "../../utils.js";
 
-function solution(input) {
+export const testCases = [
+    [`northpole-object-storage-0[oetra]\nnorthpole-object-storage-10[oetra]\nnorthpole-object-storage-15[north]`, 0],
+];
+
+export function solve(input) {
     return input.split("\n")
         .map(l => l.match(/(.*)\[(.*)\]/))
         .map(([_, nameId, checksum]) => {
@@ -29,9 +32,4 @@ function solution(input) {
         .id
 }
 
-const testInput = `northpole-object-storage-0[oetra]
-northpole-object-storage-10[oetra]
-northpole-object-storage-15[north]`;
-
-assertEqual(solution(testInput), 0);
-console.log(solution(input)); // 501
+export const solution = 501
