@@ -7,6 +7,7 @@ const __dirname = import.meta.dirname
 
 let currentYear = "2015";
 const report = {}
+let toConvert = 0
 while (existsSync(resolve(__dirname, currentYear))) {
     report[currentYear] = {}
     console.log(`Year ${currentYear}`)
@@ -22,6 +23,7 @@ while (existsSync(resolve(__dirname, currentYear))) {
                     module = await import(pathToFileURL(filePath));
                 } catch (err) {
                     report[currentYear][currentDay][part] = "Error"
+                    toConvert++
                     console.error(`${msg}: failed to import file, skipping.`)
                     continue
                 }
@@ -59,5 +61,6 @@ while (existsSync(resolve(__dirname, currentYear))) {
     }
     currentYear = `${+currentYear + 1}`
 }
-
+console.log(`Puzzles left to convert: ${toConvert}`)
+process.exit() // FIXME why?
 // console.log(report)
