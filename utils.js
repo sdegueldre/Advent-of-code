@@ -527,6 +527,9 @@ export const queue = (items = []) => {
         enqueue(...items) {
             s.push(...items);
         },
+        push(...items) {
+            s.push(...items);
+        },
         dequeue() {
             if (!q.length) {
                 q = s.splice(0).reverse();
